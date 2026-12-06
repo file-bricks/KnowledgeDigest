@@ -16,7 +16,10 @@ These notes describe reviewed source paths; they do not certify a deployment, de
 
 ## Reporting a Vulnerability
 
-Check the repository’s Security tab to see whether GitHub Private Vulnerability Reporting is enabled. If enabled, use its private report form. If it is unavailable, do not publish vulnerability details in a public issue; ask the maintainers for a private contact route.
+Please **do not** publish security vulnerability details in a public GitHub issue.
+
+- **Primary private route (when Private Vulnerability Reporting is disabled):** Send an encrypted or direct report to `security@open-bricks.org` (or `support@lukasgeiger.com`).
+- **GitHub Security tab:** Check the repository’s Security tab to see whether GitHub Private Vulnerability Reporting is currently enabled; if available, you may submit there as well.
 
 Include the affected version, relevant component, reproducible steps, and impact. Avoid attaching private documents, credentials, or unrelated personal data.
 

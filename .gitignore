@@ -41,7 +41,15 @@ build/
 
 # Runtime data
 data/
+data/temp/**
 *.db
+*.sqlite*
+*.bachdb*
+*export*.csv
+*dump*
+inbox_config*
+TO-DECIDE-USER*
+*MARKETING-LOG*
 knowledgedigest.json
 gemini_ingest.json
 
@@ -105,6 +113,8 @@ README_de-*Studio.md
 
 # Test, Lint & Coverage Caches
 .pytest_cache/
+.pytest_temp/
+.pytest_temp*/
 .pytest_tmp/
 .ruff_cache/
 .coverage

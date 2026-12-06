@@ -9,19 +9,21 @@
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
 [![Version: 0.4.0](https://img.shields.io/badge/Version-0.4.0-informational.svg)](CHANGELOG.md)
 [![CI: Tests](https://github.com/file-bricks/knowledgedigest/actions/workflows/tests.yml/badge.svg)](https://github.com/file-bricks/knowledgedigest/actions/workflows/tests.yml)
-[![Tests: 219 bestanden](https://img.shields.io/badge/Tests-219%20bestanden-success.svg)](#16-testing-contract-verification)
+[![Tests: 219 Kern-Tests bestanden](https://img.shields.io/badge/Tests-219%20Kern%20bestanden-success.svg)](#16-testing-contract-verification)
+[![Geprüft: 2026-12-06](https://img.shields.io/badge/Gepr%C3%BCft-2026--12--06-blue.svg)](#16-testing-contract-verification)
 [![Suche: SQLite FTS5](https://img.shields.io/badge/Suche-SQLite%20FTS5%20BM25-green.svg)](#3-architecture)
 [![GUI: PySide6](https://img.shields.io/badge/GUI-PySide6-41CD52.svg?logo=qt&logoColor=white)](#9-desktop-gui)
 [![Web: Stdlib](https://img.shields.io/badge/Web-Stdlib%20Zero--Dep-blue.svg)](#10-web-viewer)
-[![LLM-Ready](https://img.shields.io/badge/LLM-Ready%20%7C%20Opt--in-purple.svg)](#14-optional-integrations-ecosystem)
+[![Produkt-Skill](https://img.shields.io/badge/Produkt--Skill-SKILL.md-purple.svg)](SKILL.md)
+[![LLM-Ready](https://img.shields.io/badge/LLM-Ready%20%7C%20llms.txt-purple.svg)](llms.txt)
 [![Organisation: file-bricks](https://img.shields.io/badge/Organisation-file--bricks-purple.svg)](https://github.com/file-bricks)
 [![Dach: open-bricks](https://img.shields.io/badge/Dach-open--bricks-blue.svg)](https://github.com/open-bricks)
 
 > Ein lokales Python-Werkzeug zur Dokumentenindexierung und SQLite-FTS5-Suche. Bei einer ausdrücklich gestarteten optionalen Zusammenfassung werden ausgewählte Texte an den konfigurierten Anbieter gesendet; solche Anbieteranfragen können das Gerät verlassen.
 
 > [!NOTE]
-> **KI- / LLM-Integration & Maschinenlesbarer Kontext**<br>
-> Automatisierte KI-Agenten, LLM-Assistenten und Code-Analyse-Werkzeuge können [`llms.txt`](llms.txt) für Projektarchitektur, Sicherheitsgrenzen, Suchbegriffe und Verifikationseinstiege heranziehen.
+> **KI- / LLM-Integration & Produkt-Skill**<br>
+> Automatisierte KI-Agenten und LLM-Assistenten finden in [`SKILL.md`](SKILL.md) deterministische CLI-/API-Aufrufe sowie in [`llms.txt`](llms.txt) (Kompatibilitätsverweis: [`llm.txt`](llm.txt)) Architektur, Sicherheitsgrenzen und Verifikationseinstiege.
 
 ---
 
@@ -184,6 +186,8 @@ KnowledgeDigest indexiert lokale Dokumente und durchsucht sie mit FTS5. Dieser P
 
 Die PySide6-Desktopanwendung bietet einen übersichtlichen 3-Spalten-Arbeitsbereich für effiziente Dokumentenverwaltung, schnelles Browsen und unmittelbare Textvorschau. Ihre aktuellen Oberflächentexte sind deutsch; einen Sprachumschalter gibt es nicht. Das installierte Paket enthält das Anwendungssymbol; ein Paket-Smoke-Check prüft, ob es geladen werden kann.
 
+![KnowledgeDigest PySide6 3-Spalten Desktop-GUI](assets/gui-preview.png)
+
 ### 3-Spalten-Splitter-Architektur
 
 ```text
@@ -225,11 +229,13 @@ Der HTTP-Viewer aus der Standardbibliothek zeigt lokale Indexdaten, Dokumente un
 
 | Endpunkt | Methode | Bereich & Verhalten |
 |---|---|---|
-| `/` | `GET` | Dashboard mit Korpus-Statistiken, Index-Zählern und Schnellsuche. |
+| `/` | `GET` | Dashboard mit Korpus-Statistiken, Index-Zählern und Fortschrittsübersicht. |
+| `/summaries` | `GET` | Paginierte Zusammenfassungen mit Domain-Tags, Keywords und Modell-Metadaten. |
+| `/browse` | `GET` | Paginierte Katalogansicht mit Dateityp- und Summary-Status-Badges. |
 | `/search?q=...` | `GET` | FTS5-Volltextsuche mit BM25-Ranking und hervorgehobenen Textausschnitten. |
-| `/browse` | `GET` | Paginierte Katalogansicht mit Dateityp-Filtern (PDF, DOCX, MD usw.). |
-| `/document/<id>` | `GET` | Dokumenten-Inspektion: Metadaten, Chunks, Schlüsselwörter und Zusammenfassungen. |
-| `/api/status` | `GET` | JSON-Endpunkt für Korpus-Metriken und Trigger-Status für Skripte. |
+| `/folders` | `GET` | Übersicht der indexierten Ordner mit Datei-, Wort- und Summary-Abdeckung. |
+| `/doc/<id>` | `GET` | Dokumenten-Inspektion: Metadaten, Chunks, Schlüsselwörter und Zusammenfassungen. |
+| `/api/status` | `GET` | JSON-Endpunkt für Korpus-Metriken und Queue-Status für Skripte. |
 
 ### Abfrage- und Render-Ablauf
 
@@ -257,15 +263,18 @@ Mit --db lässt sich ein Datenbankpfad angeben. Verwenden Sie einen beschreibbar
 <a id="11-multi-interface-cli"></a><a id="sec-11"></a><a id="multi-interface-cli"></a>
 ## 11. CLI und Oberflächen
 
-Die CLI unterstützt lokale Indexierung und Suche, zum Beispiel:
-- `python -m KnowledgeDigest status`
-- `python -m KnowledgeDigest add /pfad/zu/dokumenten`
-- `python -m KnowledgeDigest scan`
-- `python -m KnowledgeDigest search "maschinelles Lernen" --limit 10`
-- `python -m KnowledgeDigest summarize`
-- `python -m KnowledgeDigest summarize --flash`
+![KnowledgeDigest CLI-Workflow Vorschau](assets/terminal-workflow.svg)
 
-Der Standardanbieter für Zusammenfassungen ist Anthropic. --flash wählt Google GenAI. Eine Option --haiku gibt es nicht. summarize kontaktiert den ausgewählten Anbieter und kann ausgewählte Dokumenttexte übertragen.
+Die CLI unterstützt lokale Indexierung, einheitliche FTS5-Suche, Statusabfrage und optionale Zusammenfassung, zum Beispiel:
+- `python -m KnowledgeDigest status`
+- `python -m KnowledgeDigest ingest /pfad/zu/dokumenten --recursive --no-archive`
+- `python -m KnowledgeDigest search-all "maschinelles Lernen" --limit 10`
+- `python -m KnowledgeDigest search "agent" --limit 10` (indexierte BACH-Skills)
+- `python -m KnowledgeDigest summarize --limit 10`
+- `python -m KnowledgeDigest summarize --flash --limit 10`
+- `python -m KnowledgeDigest queue`
+
+Der Standardanbieter für Zusammenfassungen ist Anthropic. `--flash` wählt Google GenAI. Eine Option `--haiku` gibt es nicht. `summarize` kontaktiert den ausgewählten Anbieter und kann ausgewählte Dokumenttexte übertragen.
 
 <a id="12-python-api"></a><a id="sec-12"></a><a id="python-api"></a>
 ## 12. Python-API
@@ -317,7 +326,7 @@ Wichtige Einstellungen sind db_path, indexed_directories, chunk_size, web_port u
 ## 14. Optionale Integrationen und verwandte Werkzeuge
 
 - **[BACH](https://github.com/ellmos-ai/bach)**: Wenn aktiviert, lesen die BACH-Indexer die konfigurierte BACH-SQLite-Datenbank schreibgeschützt und übernehmen ausgewählte Skill-/Wiki-Inhalte in die KnowledgeDigest-Datenbank.
-- **[SQLite Transit](https://github.com/ellmos-ai/sqlite-transit-sync)**: Ein optionaler Adapter kann konfigurierte Snapshots zwischen Systemen synchronisieren. Er gehört nicht zum standardmäßigen lokalen Indexierungspfad.
+- **[SQLite Transit](https://github.com/open201miles/sqlite-transit-sync)**: Ein optionaler Adapter kann konfigurierte Snapshots zwischen Systemen synchronisieren. Er gehört nicht zum standardmäßigen lokalen Indexierungspfad.
 - **[NoteSpaceLLM](https://github.com/file-bricks/NoteSpaceLLM)**: Ein verwandtes lokales SQLite-/Textnotizbuch. Es ist ein eigenes Werkzeug; eine Laufzeitintegration wird nicht behauptet.
 - **[ProFiler](https://github.com/file-bricks/ProFiler)**: Ein separates Datei- und PDF-Werkzeug im file-bricks-Ökosystem; eine integrierte Verbindung wird nicht behauptet.
 - **[FolderHome](https://github.com/ellmos-ai/FolderHome)**: Das Komponentenmanifest von FolderHome legt KnowledgeDigest auf Revision [`7040c66`](https://github.com/file-bricks/knowledgedigest/commit/7040c66aa9326975ad81c156acf0d49fd5dca60f) fest und deklariert `documents.index` mit `filesystem.write` sowie `documents.search` ohne deklarierte Nebeneffekte. Der [Provider-Checkout-Leitfaden](https://github.com/ellmos-ai/FolderHome/blob/main/docs/provider-checkouts.md) erläutert Manifesteintrag und Checkout-Einrichtung.
@@ -360,6 +369,8 @@ Der Projektquelltext steht unter MIT. Das ändert nicht die Lizenzen seiner Abh�
 
 KnowledgeDigest ist Software und keine Rechts-, Steuer-, Finanz-, Datenschutz- oder Compliance-Beratung. Die MIT-Lizenz ist die Projektlizenz; diese Dokumentation trifft keine rechtliche Aussage zur Haftung oder zur rechtlichen Rolle einer konkreten Nutzung.
 
-Reaktionszeiten bei Sicherheitsmeldungen sind Ziele der Maintainer, keine garantierte Serviceleistung. Prüfen Sie im Security-Tab des Repositories, ob GitHub Private Vulnerability Reporting aktuell aktiviert ist. Falls es nicht verfügbar ist, veröffentlichen Sie keine Schwachstellendetails in einem öffentlichen Issue, sondern bitten Sie die Maintainer um einen privaten Kontaktweg.
+Reaktionszeiten bei Sicherheitsmeldungen sind Ziele der Maintainer, keine garantierte Serviceleistung. Details zu privaten Meldewegen (`security@open-bricks.org` / `support@lukasgeiger.com`) finden sich in [SECURITY.md](SECURITY.md). Prüfen Sie im Security-Tab des Repositories, ob GitHub Private Vulnerability Reporting aktuell aktiviert ist, und veröffentlichen Sie keine Schwachstellendetails in einem öffentlichen Issue.
 
 Copyright (c) 2026 Lukas Geiger. Siehe [LICENSE](LICENSE) und [NOTICE](NOTICE).
+
+*Dokumentationshinweis: Idee & Abnahme: Geiger · Textassistenz: LLM-gestützt.*

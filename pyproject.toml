@@ -89,7 +89,7 @@ Changelog = "https://github.com/file-bricks/knowledgedigest/blob/main/CHANGELOG.
 Security = "https://github.com/file-bricks/knowledgedigest/blob/main/SECURITY.md"
 Notice = "https://github.com/file-bricks/knowledgedigest/blob/main/NOTICE"
 "Third-Party Licenses" = "https://github.com/file-bricks/knowledgedigest/blob/main/THIRD_PARTY_LICENSES.md"
-"Marketing Log" = "https://github.com/file-bricks/knowledgedigest/blob/main/MARKETING-LOG.txt"
+"Product Skill" = "https://github.com/file-bricks/knowledgedigest/blob/main/SKILL.md"
 "LLM Ready" = "https://github.com/file-bricks/knowledgedigest/blob/main/llms.txt"
 "Parent Organization" = "https://github.com/file-bricks"
 "Umbrella Ecosystem" = "https://github.com/open-bricks"
@@ -116,8 +116,9 @@ KnowledgeDigest = ["KnowledgeDigest.ico"]
 minversion = "7.0"
 pythonpath = "."
 testpaths = ["tests"]
-addopts = "-ra -q --basetemp=.pytest_tmp"
-norecursedirs = [".git", ".pytest_cache", ".pytest_tmp", "__pycache__", "build", "dist", ".venv", "venv"]
+addopts = "-ra -q --strict-markers"
+xfail_strict = true
+norecursedirs = [".git", ".pytest_cache", ".pytest_temp", ".pytest_tmp", "__pycache__", "build", "dist", ".venv", "venv"]
 
 [tool.ruff]
 line-length = 120

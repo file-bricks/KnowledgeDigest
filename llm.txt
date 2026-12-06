@@ -1,0 +1,4 @@
+# KnowledgeDigest
+
+See canonical LLM entry point: [llms.txt](llms.txt)
+Product skill instructions: [SKILL.md](SKILL.md)

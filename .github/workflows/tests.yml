@@ -90,9 +90,11 @@ jobs:
               names = set(archive.getnames())
               root = next(name.split("/", 1)[0] for name in names if name.endswith("/PKG-INFO"))
               required = [
-                  "ARCHITECTURE.md", "CHANGELOG.md", "LICENSE", "MARKETING-LOG.txt", "NOTICE",
-                  "README.md", "README_de.md", "SECURITY.md", "SMOKE-CHECKS.md",
-                  "THIRD_PARTY_LICENSES.md", "llms.txt", "assets/banner.png", "assets/banner.svg",
+                  "ARCHITECTURE.md", "CHANGELOG.md", "LICENSE", "NOTICE",
+                  "README.md", "README_de.md", "SECURITY.md", "SKILL.md", "SMOKE-CHECKS.md",
+                  "THIRD_PARTY_LICENSES.md", "conftest.py", "llm.txt", "llms.txt",
+                  "assets/banner.png", "assets/banner.svg",
+                  "assets/gui-preview.png", "assets/terminal-workflow.svg",
                   ".github/workflows/tests.yml", "tests/package_smoke.py", "tests/test_metadata.py",
                   "tests/test_no_agpl.py", "tests/test_packaging.py", "KnowledgeDigest.ico",
               ]

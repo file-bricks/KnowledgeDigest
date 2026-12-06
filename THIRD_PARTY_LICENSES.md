@@ -2,7 +2,7 @@
 
 **Project:** KnowledgeDigest
 **Project-source license:** MIT (see LICENSE)
-**Snapshot date:** 2026-10-12
+**Snapshot date:** 2026-12-06
 **Scope:** Declared direct packages in pyproject.toml extras and the optional SQLite Transit adapter.
 
 This is a manually maintained, bounded reference list. It is not a generated SBOM, a complete dependency inventory, or a legal compliance assessment. It does not enumerate transitive packages, platform-specific binary contents, or every license option offered by upstream projects. Before redistribution, inspect the license files and metadata of the exact distributions being shipped.
@@ -21,7 +21,7 @@ This is a manually maintained, bounded reference list. It is not a generated SBO
 | google-genai | Optional Google GenAI summarization client (llm) | Apache-2.0 |
 | pytest | Tests (test) | MIT |
 
-The sqlite-transit-sync adapter is imported optionally by transit.py and is not on PyPI; its project and license metadata are maintained at https://github.com/ellmos-ai/sqlite-transit-sync. It is separate from the default indexing/search path.
+The sqlite-transit-sync adapter is imported optionally by transit.py and is not on PyPI; its project and license metadata are maintained at https://github.com/open201miles/sqlite-transit-sync. It is separate from the default indexing/search path.
 
 ## Source and runtime boundaries
 
