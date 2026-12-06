@@ -9,19 +9,21 @@
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
 [![Version: 0.4.0](https://img.shields.io/badge/Version-0.4.0-informational.svg)](CHANGELOG.md)
 [![CI](https://github.com/file-bricks/knowledgedigest/actions/workflows/tests.yml/badge.svg)](https://github.com/file-bricks/knowledgedigest/actions/workflows/tests.yml)
-[![Tests: 219 passed](https://img.shields.io/badge/Tests-219%20passed-success.svg)](#16-testing-contract-verification)
+[![Tests: 219 core passed](https://img.shields.io/badge/Tests-219%20core%20passed-success.svg)](#16-testing-contract-verification)
+[![Verified: 2026-12-06](https://img.shields.io/badge/Verified-2026--12--06-blue.svg)](#16-testing-contract-verification)
 [![Search: SQLite FTS5](https://img.shields.io/badge/Search-SQLite%20FTS5%20BM25-green.svg)](#3-architecture)
 [![GUI: PySide6](https://img.shields.io/badge/GUI-PySide6-41CD52.svg?logo=qt&logoColor=white)](#9-desktop-gui)
 [![Web: Stdlib](https://img.shields.io/badge/Web-Stdlib%20Zero--Dep-blue.svg)](#10-web-viewer)
-[![LLM-Ready](https://img.shields.io/badge/LLM-Ready%20%7C%20Opt--in-purple.svg)](#14-optional-integrations-ecosystem)
+[![Product Skill](https://img.shields.io/badge/Product%20Skill-SKILL.md-purple.svg)](SKILL.md)
+[![LLM-Ready](https://img.shields.io/badge/LLM-Ready%20%7C%20llms.txt-purple.svg)](llms.txt)
 [![Organization: file-bricks](https://img.shields.io/badge/Organization-file--bricks-purple.svg)](https://github.com/file-bricks)
 [![Umbrella: open-bricks](https://img.shields.io/badge/Umbrella-open--bricks-blue.svg)](https://github.com/open-bricks)
 
 > A local-first Python tool for document indexing and SQLite FTS5 search. Optional summarization sends selected text to the configured provider when invoked; provider requests can leave the machine.
 
 > [!NOTE]
-> **AI / LLM Integration & Machine-Readable Context**<br>
-> Automated AI agents, LLM assistants, and code analysis tools can read [`llms.txt`](llms.txt) for project architecture, safety boundaries, high-intent search terms, and test verification entry points.
+> **AI / LLM Integration & Product Skill**<br>
+> Automated AI agents and LLM assistants can read [`SKILL.md`](SKILL.md) for deterministic CLI/API usage contracts and [`llms.txt`](llms.txt) (compatibility pointer: [`llm.txt`](llm.txt)) for architecture, safety boundaries, and verification entry points.
 
 ---
 
@@ -184,6 +186,8 @@ KnowledgeDigest indexes local documents and searches them with FTS5. This path d
 
 The PySide6 desktop application provides a responsive 3-panel workspace designed for high-density document management, fast browsing, and immediate snippet inspection. Its current UI strings are German-only and it has no language selector. The installed package includes the application icon; a package-artifact smoke check verifies that it is loadable.
 
+![KnowledgeDigest PySide6 3-Panel Desktop GUI](assets/gui-preview.png)
+
 ### 3-Panel Splitter Architecture
 
 ```text
@@ -225,11 +229,13 @@ The standard-library HTTP viewer exposes local index summaries, document browsin
 
 | Endpoint | Method | Scope & Behavior |
 |---|---|---|
-| `/` | `GET` | Corpus summary dashboard, indexing statistics, and quick-search entrypoint. |
+| `/` | `GET` | Corpus summary dashboard, indexing statistics, and progress overview. |
+| `/summaries` | `GET` | Paginated summary view with domain tags, keywords, and model metadata. |
+| `/browse` | `GET` | Paginated catalog view with document type and summary status badges. |
 | `/search?q=...` | `GET` | FTS5 full-text query with BM25 ranking and highlighted snippet previews. |
-| `/browse` | `GET` | Paginated catalog view with document type filtering (PDF, DOCX, MD, etc.). |
-| `/document/<id>` | `GET` | In-depth document inspection: metadata, extracted chunks, keywords, summaries. |
-| `/api/status` | `GET` | Machine-readable JSON endpoint for corpus metrics and trigger health. |
+| `/folders` | `GET` | Indexed directory breakdown with file, word, and summary coverage counts. |
+| `/doc/<id>` | `GET` | In-depth document inspection: metadata, extracted chunks, keywords, summaries. |
+| `/api/status` | `GET` | Machine-readable JSON endpoint for corpus metrics and queue counts. |
 
 ### Query & Rendering Lifecycle
 
@@ -257,15 +263,18 @@ Use --db to provide a database path. Select a writable path and do not expose th
 <a id="11-multi-interface-cli"></a><a id="sec-11"></a><a id="multi-interface-cli"></a>
 ## 11. Multi-Interface Access & CLI
 
-The command line supports local indexing and search. Examples:
-- `python -m KnowledgeDigest status`
-- `python -m KnowledgeDigest add /path/to/documents`
-- `python -m KnowledgeDigest scan`
-- `python -m KnowledgeDigest search "machine learning" --limit 10`
-- `python -m KnowledgeDigest summarize`
-- `python -m KnowledgeDigest summarize --flash`
+![KnowledgeDigest CLI Workflow Preview](assets/terminal-workflow.svg)
 
-The default summarization provider is Anthropic. --flash selects Google GenAI. There is no --haiku option. Running summarize contacts the selected provider and can transmit selected document text.
+The command line supports local ingestion, unified FTS5 search, status inspection, and optional summarization. Examples:
+- `python -m KnowledgeDigest status`
+- `python -m KnowledgeDigest ingest /path/to/documents --recursive --no-archive`
+- `python -m KnowledgeDigest search-all "machine learning" --limit 10`
+- `python -m KnowledgeDigest search "agent" --limit 10` (indexed BACH skills)
+- `python -m KnowledgeDigest summarize --limit 10`
+- `python -m KnowledgeDigest summarize --flash --limit 10`
+- `python -m KnowledgeDigest queue`
+
+The default summarization provider is Anthropic. `--flash` selects Google GenAI. There is no `--haiku` option. Running `summarize` contacts the selected provider and can transmit selected document text.
 
 <a id="12-python-api"></a><a id="sec-12"></a><a id="python-api"></a>
 ## 12. Python API
@@ -317,7 +326,7 @@ Relevant settings include db_path, indexed_directories, chunk_size, web_port, an
 ## 14. Optional Integrations & Related Tools
 
 - **[BACH](https://github.com/ellmos-ai/bach)**: When enabled, its indexers read the configured BACH SQLite database read-only and copy selected skill/wiki content into the KnowledgeDigest database.
-- **[SQLite Transit](https://github.com/ellmos-ai/sqlite-transit-sync)**: An optional adapter can synchronize configured snapshots between systems. It is not part of the default local indexing path.
+- **[SQLite Transit](https://github.com/open201miles/sqlite-transit-sync)**: An optional adapter can synchronize configured snapshots between systems. It is not part of the default local indexing path.
 - **[NoteSpaceLLM](https://github.com/file-bricks/NoteSpaceLLM)**: A related local SQLite/plain-text notebook for notes. It is a separate tool; no runtime integration is claimed.
 - **[ProFiler](https://github.com/file-bricks/ProFiler)**: A separate file-management and PDF utility in the file-bricks ecosystem; no built-in integration is claimed.
 - **[FolderHome](https://github.com/ellmos-ai/FolderHome)**: Its component manifest pins KnowledgeDigest to [`7040c66`](https://github.com/file-bricks/knowledgedigest/commit/7040c66aa9326975ad81c156acf0d49fd5dca60f) and declares `documents.index` with `filesystem.write` and `documents.search` with no declared side effects. See the [provider-checkout guide](https://github.com/ellmos-ai/FolderHome/blob/main/docs/provider-checkouts.md) for the manifest entry and checkout process.
@@ -360,6 +369,8 @@ The project source is MIT-licensed; this does not relicense dependencies.
 
 KnowledgeDigest is software, not legal, tax, financial, privacy, or compliance advice. The MIT license is the project’s license; this documentation makes no legal conclusion about liability or the legal role of a particular deployment.
 
-Security response times are maintainer goals, not a guaranteed service level. Check the repository’s Security tab to see whether GitHub Private Vulnerability Reporting is enabled. If it is unavailable, do not publish vulnerability details in a public issue; ask the maintainers for a private contact route.
+Security response times are maintainer goals, not a guaranteed service level. See [SECURITY.md](SECURITY.md) for private reporting routes (`security@open-bricks.org` / `support@lukasgeiger.com`) and check the repository’s Security tab to see whether GitHub Private Vulnerability Reporting is enabled. Do not publish vulnerability details in a public issue.
 
 Copyright (c) 2026 Lukas Geiger. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+*Documentation provenance: Concept & approval: Geiger · Text assistance: LLM-assisted.*

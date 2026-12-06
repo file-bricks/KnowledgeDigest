@@ -148,16 +148,69 @@ def test_canonical_notice_attribution():
 
 
 def test_pyproject_version_freeze_and_license_files():
-    """Verify PEP 621 version is strictly frozen at 0.4.0 (T-20260920-167562623) and license-files configured."""
+    """Verify PEP 621 version is strictly frozen at 0.4.0 (T-20260920-167562623) and no internal logs/basetemp."""
     pyproject_file = REPO_ROOT / "pyproject.toml"
     content = pyproject_file.read_text(encoding="utf-8")
     assert 'version = "0.4.0"' in content, "Path B runs must NEVER bump version (T-20260920-167562623)"
     assert 'license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.md"]' in content
     assert "Notice" in content
     assert "Third-Party Licenses" in content
-    assert "Marketing Log" in content
+    assert "Product Skill" in content
+    assert "Marketing Log" not in content
+    assert "MARKETING-LOG" not in content
     assert "LLM Ready" in content
-    assert "basetemp=.pytest_tmp" in content
+    assert "--basetemp" not in content
+
+
+def test_root_conftest_basetemp_anchor():
+    """Verify root conftest.py anchors basetemp to config.rootpath / '.pytest_temp' (T-20261114-932985855)."""
+    root_conftest = REPO_ROOT / "conftest.py"
+    assert root_conftest.is_file(), "Root conftest.py must exist"
+    content = root_conftest.read_text(encoding="utf-8")
+    assert "pytest_configure" in content
+    assert '".pytest_temp"' in content
+
+
+def test_policy_p022_product_skill_and_llm_entrypoints():
+    """Verify Policy P-022 files (SKILL.md, llm.txt, llms.txt) exist and stay aligned."""
+    skill_md = REPO_ROOT / "SKILL.md"
+    llm_txt = REPO_ROOT / "llm.txt"
+    llms_txt = REPO_ROOT / "llms.txt"
+    assert skill_md.is_file(), "SKILL.md must exist for Policy P-022"
+    assert llm_txt.is_file(), "llm.txt must exist for Policy P-022"
+    assert llms_txt.is_file(), "llms.txt must exist for Policy P-022"
+
+    skill_text = skill_md.read_text(encoding="utf-8")
+    assert "python -m KnowledgeDigest ingest" in skill_text
+    assert "python -m KnowledgeDigest search-all" in skill_text
+    assert "/doc/<id>" in skill_text
+
+    llms_text = llms_txt.read_text(encoding="utf-8")
+    assert "Last-checked:" in llms_text
+    assert "SKILL.md" in llms_text
+    assert "https://github.com/open201miles/sqlite-transit-sync" in llms_text
+
+
+def test_visual_assets_and_readme_accuracy():
+    """Verify GUI screenshot and CLI SVG preview exist and READMEs document real CLI/web routes."""
+    gui_png = REPO_ROOT / "assets" / "gui-preview.png"
+    term_svg = REPO_ROOT / "assets" / "terminal-workflow.svg"
+    assert gui_png.is_file() and gui_png.stat().st_size > 1000
+    assert term_svg.is_file() and term_svg.stat().st_size > 500
+    assert "<svg" in term_svg.read_text(encoding="utf-8")
+
+    en_readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    de_readme = (REPO_ROOT / "README_de.md").read_text(encoding="utf-8")
+    for text in (en_readme, de_readme):
+        assert "assets/gui-preview.png" in text
+        assert "assets/terminal-workflow.svg" in text
+        assert "SKILL.md" in text
+        assert "python -m KnowledgeDigest ingest" in text
+        assert "python -m KnowledgeDigest search-all" in text
+        assert "/doc/<id>" in text
+        assert "/document/<id>" not in text
+        assert "Geiger" in text
+        assert "open201miles/sqlite-transit-sync" in text
 
 
 def test_bilingual_navigation_parity_18_points():

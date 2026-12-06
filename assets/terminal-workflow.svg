@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" role="img" aria-label="KnowledgeDigest CLI and Local Retrieval Workflow">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#111824"/>
+    </linearGradient>
+    <linearGradient id="hdr" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#161b22"/>
+      <stop offset="100%" stop-color="#1c2330"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="520" rx="12" fill="url(#bg)" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="1" y="1" width="878" height="40" rx="11" fill="url(#hdr)"/>
+  <line x1="0" y1="41" x2="880" y2="41" stroke="#30363d" stroke-width="1"/>
+
+  <circle cx="24" cy="21" r="6" fill="#f85149"/>
+  <circle cx="44" cy="21" r="6" fill="#d29922"/>
+  <circle cx="64" cy="21" r="6" fill="#3fb950"/>
+  <text x="440" y="26" text-anchor="middle" fill="#8b949e" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">KnowledgeDigest v0.4.0 — CLI &amp; Local FTS5 Workflow</text>
+
+  <g font-family="Consolas, 'Courier New', monospace" font-size="13">
+    <text x="28" y="74" fill="#3fb950">$ python -m KnowledgeDigest ingest ./docs --recursive --no-archive</text>
+    <text x="28" y="96" fill="#e6edf3">Verarbeitet: 4 | Uebersprungen: 0 | Fehler: 0</text>
+    <text x="28" y="116" fill="#8b949e">Chunks: 4 | Woerter: 117 | Dauer: 14ms</text>
+
+    <line x1="28" y1="134" x2="852" y2="134" stroke="#21262d" stroke-width="1"/>
+
+    <text x="28" y="162" fill="#3fb950">$ python -m KnowledgeDigest search-all "transformer" --limit 5</text>
+    <text x="40" y="186" fill="#58a6ff">[document] attention_is_all_you_need.md (md)</text>
+    <text x="54" y="206" fill="#e6edf3">...The &gt;&gt;&gt;Transformer&lt;&lt;&lt; architecture relies entirely on self-attention mechanisms...</text>
+    <text x="40" y="228" fill="#58a6ff">[document] retrieval_augmented_generation.md (md)</text>
+    <text x="54" y="248" fill="#e6edf3">...Combining parametric memory with a local FTS5 index improves provenance...</text>
+
+    <line x1="28" y1="266" x2="852" y2="266" stroke="#21262d" stroke-width="1"/>
+
+    <text x="28" y="294" fill="#3fb950">$ python -m KnowledgeDigest status</text>
+    <text x="28" y="316" fill="#8b949e">{</text>
+    <text x="44" y="336" fill="#79c0ff">"db_path": <tspan fill="#a5d6ff">"knowledge.db"</tspan>, <tspan fill="#79c0ff">"db_size_kb"</tspan>: <tspan fill="#d2a8ff">284.0</tspan>,</text>
+    <text x="44" y="356" fill="#79c0ff">"documents": <tspan fill="#e6edf3">{</tspan><tspan fill="#79c0ff">"total_documents"</tspan>: <tspan fill="#d2a8ff">4</tspan>, <tspan fill="#79c0ff">"total_chunks"</tspan>: <tspan fill="#d2a8ff">4</tspan><tspan fill="#e6edf3">}</tspan>,</text>
+    <text x="44" y="376" fill="#79c0ff">"queue": <tspan fill="#e6edf3">{</tspan><tspan fill="#79c0ff">"pending"</tspan>: <tspan fill="#d2a8ff">4</tspan>, <tspan fill="#79c0ff">"done"</tspan>: <tspan fill="#d2a8ff">0</tspan>, <tspan fill="#79c0ff">"error"</tspan>: <tspan fill="#d2a8ff">0</tspan><tspan fill="#e6edf3">}</tspan></text>
+    <text x="28" y="396" fill="#8b949e">}</text>
+
+    <line x1="28" y1="414" x2="852" y2="414" stroke="#21262d" stroke-width="1"/>
+
+    <text x="28" y="442" fill="#3fb950">$ python -m KnowledgeDigest --web --port 8787 --no-browser</text>
+    <text x="28" y="464" fill="#58a6ff">KnowledgeDigest Web-Viewer: http://127.0.0.1:8787</text>
+    <text x="28" y="484" fill="#8b949e">Routes: / | /summaries | /browse | /search | /folders | /doc/&lt;id&gt; | /api/status</text>
+  </g>
+</svg>

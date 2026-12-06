@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- **Discoverability, Policy P-022, GUI Screenshot & Data-Gate Hardening (Pfad B, 2026-12-06)**:
+  - **Policy P-022 Artifacts**: Added `SKILL.md`, `llm.txt`, updated `llms.txt` (`Last-checked: 2026-12-06`), and added `"Product Skill"` URL in `pyproject.toml` (version `0.4.0` strictly frozen per T-20260920-167562623).
+  - **Visual Previews**: Added real offscreen PySide6 3-panel screenshot (`assets/gui-preview.png`) and dark CLI workflow vector preview (`assets/terminal-workflow.svg`) while preserving existing header banners (`assets/banner.png`, `assets/banner.svg`).
+  - **CLI & Web-Viewer Accuracy**: Corrected documented CLI examples (`ingest`, `search-all`, `status`, `queue`, `summarize`) and Web-Viewer routes (`/summaries`, `/folders`, `/doc/<id>`) in `README.md` and `README_de.md`; updated `sqlite-transit-sync` link to `open201miles/sqlite-transit-sync` and added Geiger AI attribution note in Section 18.
+  - **Data-Gate, Pytest CWD Isolation & Community Health**: Untracked `MARKETING-LOG.txt` and `scripts/_private/patch_webviewer.py`, neutralized host-scoped example strings in `transit.py` and historical `CHANGELOG.md` entry, anchored `basetemp` in root `conftest.py` (`T-20261114-932985855`), updated `SECURITY.md` with private email contacts (`PVR=false`), added `.github/ISSUE_TEMPLATE/{bug_report,feature_request}.md`, and expanded contract tests in `tests/test_metadata.py` (219 core tests passing).
+
 - **Discoverability, Visual Architecture & Desktop/Web UI Workflows (Pfad B, 2026-11-04)**:
   - **Verified Badges Synchronization**: Added live CI workflow status badge and verified test count badge (219 passed) to both English `README.md` and German `README_de.md`.
   - **Desktop GUI 3-Panel Wireframe & Architecture**: Added comprehensive ASCII layout architecture for the 3-panel PySide6 interface (Directories, Documents, Preview) across both READMEs.
@@ -54,7 +60,7 @@ uff check reports 0 errors, compileall clean, and all contract tests green. Vers
   - Added workflow-level `concurrency` with `cancel-in-progress: true` to prevent duplicate CI runs.
   - Added 15-minute job timeout and expanded Python test matrix to `["3.10", "3.11", "3.12", "3.13"]`.
 - **Git & Multi-Host Sync Hygiene**:
-  - Added `.gitignore` patterns for multi-host conflict artifacts (`*-ASUS-GEI*`, `*-WORKSTATION-LG*`, `*.sync-conflict-*`, `*.conflict`) and testing/linting caches (`.pytest_cache/`, `.ruff_cache/`, `.coverage`).
+  - Added `.gitignore` patterns for multi-host conflict artifacts (`*-<HOST>*`, `*.sync-conflict-*`, `*.conflict`) and testing/linting caches (`.pytest_cache/`, `.ruff_cache/`, `.coverage`).
 - **Security Policy Hardening**:
   - Updated `SECURITY.md` with supported versions table (0.4.x active support), response SLAs (48h acknowledgement, 5 business days triage), and local-first zero-egress invariants.
 - **Contract Test Suite Expansion**:

@@ -3,7 +3,7 @@
 KnowledgeDigest -- Cross-System Transit Sync & Work Coordination Adapter.
 
 Implements verified transit synchronization and chunk processing coordination
-using sqlite-transit-sync for distributed nodes (e.g. ASUS-GEI <-> WORKSTATION-LG).
+using sqlite-transit-sync for distributed nodes (e.g. node-a <-> node-b).
 
 Key Invariants:
 1. Stable Chunk Identifiers: Canonical key derived from source_type, canonical_id,
@@ -517,7 +517,7 @@ def create_knowledge_sync(
     Args:
         db_path: Path to the local knowledge.db database.
         transit_dir: Path to the transit yard (e.g. in .SYNC or local test yard).
-        node_id: Stable identifier of this system (e.g. 'ASUS-GEI', 'WORKSTATION-LG').
+        node_id: Stable identifier of this system (e.g. 'node-a', 'node-b').
         state_dir: Directory for local sync state (defaults to ~/.wissensdb-transit).
         namespace: Logical namespace for transit snapshots.
     """
